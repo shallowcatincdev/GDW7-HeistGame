@@ -29,7 +29,6 @@ public class GunScript : WeaponScript
         {
             projectileScript.SpawnProjectile(shootPoint.transform, data.bulletSpeed);
             itemInstance.ammoCount--;
-            //TODO: Raycast, if its an enemy activate hit marker and blood splatter
             Debug.Log("Ammo Count: " + itemInstance.ammoCount);
             OnEnemyHit();
         }
@@ -51,7 +50,6 @@ public class GunScript : WeaponScript
 
     void Start()
     {
-        //aim = GetComponent<AimPos>();
         hitMarkerUI = GameObject.Find("HitMarkerUI");
         hitMarkerUI.SetActive(false);
     }
@@ -67,10 +65,10 @@ public class GunScript : WeaponScript
                 Debug.Log("Hit Enemy");
                 enemy = hit.collider.gameObject;
                 
-                bloodParticles = Instantiate(bloodParticles, enemy.transform.position, Quaternion.identity);
+                ParticleSystem bloodInstance = Instantiate(bloodParticles, enemy.transform.position, Quaternion.identity);
                 bloodParticles.Play();
-                float totalDuration = bloodParticles.main.duration + bloodParticles.main.startLifetime.constantMax;
-                Destroy(bloodParticles.gameObject, totalDuration);
+                float totalDuration = bloodInstance.main.duration + bloodInstance.main.startLifetime.constantMax;
+                Destroy(bloodInstance.gameObject, totalDuration);
                 
                 StartCoroutine(ActivateHitMarker());
             }

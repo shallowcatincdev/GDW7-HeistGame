@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
     public InventoryController invCon;
     public ItemInstance currentWeaponInstance;
     
-    GameObject currentHeldWeapon = null;
+    public GameObject currentHeldWeapon = null;
 
 
     public Rigidbody rb;

@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.Assemblies;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 public class PlayerController : MonoBehaviour
 {
     [Header("Obj Refrences")]
@@ -85,6 +86,11 @@ public class PlayerController : MonoBehaviour
     public void OnMark(InputValue value)
     {
         //mark.MarkEnemy();
+    }
+
+    public void OnReturnToMenu()
+    {
+        SceneManager.LoadScene(0);
     }
 
     public void OnCrouch(InputValue value)

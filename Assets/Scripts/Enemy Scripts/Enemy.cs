@@ -89,7 +89,7 @@ public class Enemy : MonoBehaviour
 
     void shoot()
     {
-        Debug.Log("Shoot");
+        //Debug.Log("Shoot");
 
         gameObject.GetComponent<AudioSource>().Play();
 
@@ -101,7 +101,7 @@ public class Enemy : MonoBehaviour
             if (hit.transform == player.transform)
             {
                 player.GetComponent<Health>().ChangeHealth(-10);
-                Debug.Log("DAMAGE");
+                //Debug.Log("DAMAGE");
             }
             
         }

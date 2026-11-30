@@ -7,7 +7,6 @@ TagManager:
   - Enemy
   - Interactable
   - EnemySpawn
-  - Ladder
   layers:
   - Default
   - TransparentFX

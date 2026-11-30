@@ -19,8 +19,16 @@ public class Enemy : MonoBehaviour
     public bool hasDestination;
     public bool loud;
 
+    public float shootTime = -2f;
+
+    public bool playerInRange = false;
+    public bool playerVisible = false;
+
     private Transform target;
     private float timer;
+
+    private RaycastHit hit;
+    public LayerMask mask;
 
     // Use this for initialization
     void Start ()
@@ -34,6 +42,19 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update () {
         timer += Time.deltaTime;
+
+        if (playerVisible)
+        {
+            if(shootTime >= 0)
+            {
+                shoot();
+                shootTime = -2f;
+            }
+            else
+            {
+                shootTime += Time.deltaTime;
+            }
+        }
 
         if (timer >= wanderTimer && hasDestination == false && loud == false) {
             Vector3 newPos = RandomNavSphere(transform.position, wanderRadius, -1);
@@ -65,5 +86,25 @@ public class Enemy : MonoBehaviour
         agent.destination = player.transform.position;
     }
     
+
+    void shoot()
+    {
+        Debug.Log("Shoot");
+
+        gameObject.GetComponent<AudioSource>().Play();
+
+        Vector3 directionToPlayer = player.transform.position - transform.position;
+        Vector3 normalizedDirection = directionToPlayer.normalized;
+
+        if (Physics.Raycast(transform.position, normalizedDirection, out hit, 50f, mask))
+        {
+            if (hit.transform == player.transform)
+            {
+                player.GetComponent<Health>().ChangeHealth(-10);
+                Debug.Log("DAMAGE");
+            }
+            
+        }
+    }
 
 }

@@ -8,6 +8,9 @@ public class EnemyView : MonoBehaviour
     private Transform playerTransform;
     public bool isDetected;
 
+    public LayerMask mask;
+
+
     [SerializeField] private float timeBeforeAlert = 5.0f;
 
     private RaycastHit hit;
@@ -34,6 +37,28 @@ public class EnemyView : MonoBehaviour
 
     void Update()
     {
+        if (enemy.playerInRange)
+        {
+            Vector3 directionToPlayer = playerTransform.position - transform.position;
+            Vector3 normalizedDirection = directionToPlayer.normalized;
+            if (Physics.Raycast(transform.position, normalizedDirection, out hit, 50f, mask))
+            {
+                if (hit.transform == playerTransform)
+                {
+                    enemy.playerVisible = true;
+                    StartCoroutine(Investigate(timeBeforeAlert));
+                    
+                }
+                else
+                {
+                    Debug.Log($"Line of sight blocked by: {hit.transform.name}");
+                    enemy.playerVisible = false;
+                }
+            }
+        }
+
+
+
         if (player.detectionRate < 0)
         {
             player.detectionRate = 0;
@@ -44,24 +69,27 @@ public class EnemyView : MonoBehaviour
             player.detectionRate = 100;
         }
     }
-
+     
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player")
         {
+            enemy.playerInRange = true;
             //raycast to player from enemy once the player enters the hitbox of the enemy view
             Vector3 directionToPlayer = playerTransform.position - transform.position;
             Vector3 normalizedDirection = directionToPlayer.normalized;
-            if (Physics.Raycast(transform.position, normalizedDirection, out hit))
+            if (Physics.Raycast(transform.position, normalizedDirection, out hit, 50f, mask))
             {
                 if (hit.transform == playerTransform)
                 {
                     //Debug.Log("Player is visible!");
+                    enemy.playerVisible = true;
                     StartCoroutine(Investigate(timeBeforeAlert));
                 }
                 else
                 {
-                    //Debug.Log($"Line of sight blocked by: {hit.transform.name}");
+                    enemy.playerVisible = false;
+                    Debug.Log($"Line of sight blocked by: {hit.transform.name}");
                 }
             }
             isDetected = true;
@@ -75,6 +103,8 @@ public class EnemyView : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            enemy.playerInRange = false;
+            enemy.playerVisible = false;
             isDetected = false;
             StopCoroutine(IncreaseDetectionRating());
             StartCoroutine(DecreaseDetectionRating());

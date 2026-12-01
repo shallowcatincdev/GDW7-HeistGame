@@ -17,7 +17,7 @@ MonoBehaviour:
   uiName: GunTest1
   stackSize: 1
   damageStrength: 10
-  bulletSpeed: 3000
+  bulletSpeed: 4000
   magCapacity: 12
   ammoType: 1
   bulletPrefab: {fileID: 4903316197088284581, guid: b4c807d3ef751bb4eacba952325073d2, type: 3}

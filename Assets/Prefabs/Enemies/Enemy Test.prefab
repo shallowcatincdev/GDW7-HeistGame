@@ -150,7 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3cde56264cff0b4fb236ff528c53ee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  hp: 100
+  hp: 30
   onHealthZero:
     m_PersistentCalls:
       m_Calls:

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31a01be9645c6b4418c2ab6edafdc3b0, type: 3}
   m_Name: SmokeGrenade
   m_EditorClassIdentifier: Assembly-CSharp::ThrowableData
-  prefab: {fileID: 704545030406222779, guid: f696cd2d58d70a74e90a27db009d429c, type: 3}
+  prefab: {fileID: 704545030406222779, guid: c3374da9c37ad704eba4beb97e159075, type: 3}
   inventoryIcon: {fileID: 0}
   uiName: Smoke Grenade
   stackSize: 5
   damageStrength: 0
-  ThrowSpeed: 800
+  ThrowSpeed: 1000

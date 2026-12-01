@@ -300,7 +300,7 @@ GameObject:
   - component: {fileID: 6799578959355749342}
   - component: {fileID: 6333616111738002311}
   - component: {fileID: 5339241974597879431}
-  m_Layer: 3
+  m_Layer: 2
   m_Name: Cube
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -562,7 +562,7 @@ GameObject:
   - component: {fileID: 1849804106059960528}
   - component: {fileID: 3305780807819024900}
   - component: {fileID: 301726832994379633}
-  m_Layer: 3
+  m_Layer: 2
   m_Name: Cube (1)
   m_TagString: Enemy
   m_Icon: {fileID: 0}

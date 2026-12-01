@@ -11,7 +11,7 @@ public class GunScript : WeaponScript
     public GunData data;
     public Projectile projectileScript;
     public GameObject shootPoint;
-
+    public AudioSource audio;
   
 
     public override void PrimaryAction()
@@ -20,6 +20,10 @@ public class GunScript : WeaponScript
         {
             projectileScript.SpawnProjectile(shootPoint.transform, data.bulletSpeed);
             itemInstance.ammoCount--;
+            if(audio != null)
+            {
+                audio.Play();
+            }
         }
         else
         {

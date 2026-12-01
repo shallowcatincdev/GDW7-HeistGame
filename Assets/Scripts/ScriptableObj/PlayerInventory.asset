@@ -25,4 +25,8 @@ MonoBehaviour:
     gunData: {fileID: 0}
     isGunType: 0
     ammoCount: 10
+  - itemData: {fileID: 11400000, guid: 7ca3de4a2ed1bbb41af6e6a6703a0670, type: 2}
+    gunData: {fileID: 0}
+    isGunType: 0
+    ammoCount: 10
   maxItems: 10

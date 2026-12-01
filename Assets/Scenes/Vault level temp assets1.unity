@@ -4344,6 +4344,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -5.260018
       objectReference: {fileID: 0}
+    - target: {fileID: 7730212438300426947, guid: 960be0143adb5a541b5b72320d32b7d9, type: 3}
+      propertyPath: onHealthZero.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 636237684}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5329,6 +5333,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2597c4a35ab0afc47824919d64c09dc8, type: 3}
   m_PrefabInstance: {fileID: 630208824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &636237684 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2506470120799546788, guid: bb6822d931a449044a407ca224e789a4, type: 3}
+  m_PrefabInstance: {fileID: 98516138}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &636291403
 GameObject:

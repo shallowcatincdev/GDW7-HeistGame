@@ -80,9 +80,9 @@ public class EnemyController : MonoBehaviour
     }
     private void AlertLevel1()
     {
-        if (player.detectionRate is >= 30 and < 60)
+        if (player.detectionRate is >= 15)
         {
-            NearEnemies(100f);
+            NearEnemies(40f);
         }
         
     }

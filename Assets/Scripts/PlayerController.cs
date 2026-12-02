@@ -44,6 +44,13 @@ public class PlayerController : MonoBehaviour
     Vector2 lookAmount;
     Vector2 velocity;
 
+    //public int detectionRate = 0;
+    //public bool isInBush = false;
+    private bool isClimbing = false;
+
+    
+    
+    
     // Character Controller
     CharacterController controller;
 
@@ -117,6 +124,15 @@ public class PlayerController : MonoBehaviour
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
         }
+
+
+
+        if (isClimbing)
+        {
+            //MovementHandler(); 
+            isClimbing = false;
+        }
+
     }
 
     public void OnSprint(InputValue value)
@@ -235,6 +251,7 @@ public class PlayerController : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
+
 
 
     
